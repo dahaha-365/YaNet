@@ -1,13 +1,11 @@
 {
   "compilerOptions": {
-    "module": "esnext",
-    "moduleResolution": "node",
-    "target": "esnext",
-    "sourceMap": true,
-    "allowJs": true
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "target": "ES2022",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
   },
-  "ts-node": {
-    "esm": true
-  },
-  "include": ["src/**/*", "press/**/*.vue", "press/**/*.ts", "tools/**/*.ts"]
+  "include": ["tools/**/*.ts"]
 }

@@ -129,14 +129,19 @@ const services: serviceConfig[] = [
     name: '国内网站',
     icon: QURE_COLOR_StreamingCN,
     url: 'https://www.gstatic.com/generate_204',
-    rules: ['GEOIP,cn,国内网站'],
+    rules: [
+      'GEOSITE,cn,国内网站',
+      'GEOSITE,geolocation-cn@cn,国内网站',
+      'GEOSITE,apple@cn,国内网站',
+      'GEOSITE,microsoft@cn,国内网站',
+    ],
   },
   {
     key: 'japan',
     name: '日本网站',
     icon: QURE_COLOR_JP,
     url: 'https://www.gstatic.com/generate_204',
-    rules: ['GEOIP,jp,日本网站'],
+    rules: ['GEOIP,jp,日本网站,no-resolve', 'GEOSITE,category-bank-jp,日本网站', 'DOMAIN-SUFFIX,jp,日本网站'],
   },
   {
     key: 'fish',

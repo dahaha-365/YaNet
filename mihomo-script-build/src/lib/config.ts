@@ -61,9 +61,10 @@ export const rules = [
   'DST-PORT,9118,直连', // 节点小宝端口
   'DST-PORT,50000-50100,直连', // AnyDesk/RustDesk备用中继端口（关键！）
   'DST-PORT,5353,直连', // 向日葵内网穿透
-  'DST-PORT,9118,直连', // 节点小宝
-  'GEOIP,private,直连',
+  'PROCESS-NAME,NodeBabyLinkService,直连',
+  'PROCESS-NAME,NodeBabyLinkService.exe,直连',
   'GEOSITE,private,直连',
+  'GEOIP,private,直连,no-resolve',
   'GEOSITE,category-container,默认节点',
 ]
 
@@ -154,6 +155,8 @@ export const multiplierRegex = /(?<=[xX✕✖⨉倍率])([1-9]+(\.\d+)*|0{1}\.\d
 export const snifferConfig: SnifferConfig = {
   enable: true,
   'parse-pure-ip': true,
+  'force-dns-mapping': true,
+  'override-destination': false,
   sniff: {
     TLS: {
       ports: [443, 8443],
@@ -165,8 +168,9 @@ export const snifferConfig: SnifferConfig = {
       ports: [443, 8443],
     },
   },
-  'skip-src-address': bypassProxyCidrs.filter((ip) => ip !== '198.18.0.0/16'),
-  'skip-domain': ['Mijia Cloud'],
+  'skip-dst-address': bypassProxyCidrs,
+  'skip-src-address': bypassProxyCidrs,
+  'skip-domain': ['Mijia Cloud', '+.lan', '+.local', 'localhost'],
 }
 
 /**
@@ -232,7 +236,7 @@ export const dnsConfig: DnsConfig = {
     'geosite:private': 'system',
     'geosite:tld-cn,cn,steam@cn,category-games@cn,microsoft@cn,apple@cn,category-game-platforms-download@cn,category-public-tracker':
       ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'],
-    'geosite:jetbrains-ai,category-ai-!cn,category-ai-chat-!cn': [
+    'geosite:jetbrains-ai,category-ai-!cn,category-ai-chat-!cn,gfw': [
       'https://dns.adguard-dns.com/dns-query',
       'https://dns.cloudflare.com/dns-query',
     ],
@@ -249,8 +253,8 @@ export const mihomoConfig: MihomoConfig = {
   'redir-port': 7892,
   'tproxy-port': 7893,
   'mixed-port': 7894,
-  'allow-lan': true,
-  'bind-address': '*',
+  'allow-lan': false,
+  'bind-address': '127.0.0.1',
   authentication: ['mihomo:yanet'],
   'skip-auth-prefixes': ['127.0.0.1/8', '::1/128'],
   mode: 'rule',

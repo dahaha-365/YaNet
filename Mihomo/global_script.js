@@ -479,7 +479,7 @@ const serviceConfigs = [
   {
     key: 'whatsapp',
     name: 'WhatsApp',
-    icon: 'https://static.whatsapp.net/rsrc.php/v3/yP/r/rYZqPCBaG70.png',
+    icon: 'https://raw.githubusercontent.com/Hawaiine/Oasisic-Icons/refs/heads/main/icons/Meta/Facebook/WhatsApp/WhatsApp.png',
     url: 'https://web.whatsapp.com/data/manifest.json',
     rules: ['GEOSITE,whatsapp,WhatsApp'],
   },

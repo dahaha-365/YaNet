@@ -1,14 +1,6 @@
 node_modules
-press/.vitepress/cache
-press/.vitepress/dist
-.vitepress/cache
-.vitepress/dist
 .env
 stats.html
 /dist/rulesets/mihomo/*.list
 /.idea/
-/docs/.vuepress/.cache/
-/docs/.vuepress/.temp/
-/docs/.vuepress/public/avatar.png
-/docs/.vuepress/dist
 /mihomo-script-build/dist/
