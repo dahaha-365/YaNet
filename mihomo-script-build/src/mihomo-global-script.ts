@@ -21,10 +21,69 @@ import {
   QURE_COLOR_StreamingCN,
 } from './qure-icons'
 
-const services: serviceConfig[] = [
+type RuleStage = 'pre' | 'ads' | 'service' | 'region' | 'post'
+
+interface FlexibleServiceConfig extends serviceConfig {
+  /** 规则排序阶段，决定不同类别规则的先后顺序 */
+  stage?: RuleStage
+  /** 同阶段内的排序权重，数值越小越靠前，默认 100 */
+  priority?: number
+  /** 是否启用该业务，默认 true */
+  enabled?: boolean
+}
+
+const STAGE_ORDER: Record<RuleStage, number> = {
+  pre: 10,
+  ads: 20,
+  service: 30,
+  region: 40,
+  post: 50,
+}
+
+const services: FlexibleServiceConfig[] = [
+  {
+    key: 'ads',
+    name: '广告拦截',
+    stage: 'ads',
+    priority: 10,
+    icon: QURE_COLOR_Advertising,
+    url: 'https://www.gstatic.com/generate_204',
+    rules: ['GEOSITE,category-ads,广告拦截', 'RULE-SET,AWAvenue,广告拦截'],
+    providers: [
+      {
+        key: 'AWAvenue',
+        type: 'http',
+        url: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs',
+        path: './ruleset/TG-Twilight/AWAvenue-Ads-Rule-Clash.mrs',
+        format: 'mrs',
+        behavior: 'domain',
+      },
+    ],
+  },
+  {
+    key: 'dmca',
+    name: 'DMCA审计',
+    stage: 'service',
+    priority: 10,
+    icon: QURE_COLOR_Mouse,
+    url: 'https://www.gstatic.com/generate_204',
+    rules: ['RULE-SET,dmca,DMCA审计'],
+    providers: [
+      {
+        key: 'dmca',
+        type: 'http',
+        url: 'https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/dmca.list',
+        path: './ruleset/QuixoticHeart/dmca.list',
+        format: 'text',
+        behavior: 'classical',
+      },
+    ],
+  },
   {
     key: 'openai',
     name: '国外AI',
+    stage: 'service',
+    priority: 20,
     icon: QURE_COLOR_ChatGPT,
     url: 'https://chat.openai.com/cdn-cgi/trace',
     rules: ['GEOSITE,category-ai-!cn,国外AI', 'GEOSITE,category-ai-chat-!cn,国外AI'],
@@ -32,6 +91,8 @@ const services: serviceConfig[] = [
   {
     key: 'media-gc',
     name: '华语媒体',
+    stage: 'service',
+    priority: 30,
     icon: QURE_COLOR_HKMTMedia,
     url: 'https://viu.tv/',
     rules: ['RULE-SET,hk-media,华语媒体', 'RULE-SET,tw-media,华语媒体', 'RULE-SET,biliintl-media,华语媒体'],
@@ -65,6 +126,8 @@ const services: serviceConfig[] = [
   {
     key: 'entertainment',
     name: '海外娱乐',
+    stage: 'service',
+    priority: 40,
     icon: QURE_COLOR_Music_Enhance,
     url: 'https://www.youtube.com/s/desktop/494dd881/img/favicon.ico',
     rules: ['GEOSITE,category-entertainment,海外娱乐'],
@@ -72,6 +135,8 @@ const services: serviceConfig[] = [
   {
     key: 'ecommerce',
     name: '海淘电商',
+    stage: 'service',
+    priority: 50,
     icon: QURE_COLOR_Amazon,
     url: 'https://www.gstatic.com/generate_204',
     rules: ['GEOSITE,category-ecommerce,海淘电商', 'GEOSITE,paypal,海淘电商'],
@@ -79,54 +144,35 @@ const services: serviceConfig[] = [
   {
     key: 'communication',
     name: '国际社交',
+    stage: 'service',
+    priority: 60,
     icon: QURE_COLOR_Heart,
     url: 'https://www.gstatic.com/generate_204',
     rules: ['GEOSITE,category-communication,国际社交', 'GEOSITE,category-social-media-!cn,国际社交'],
   },
   {
-    key: 'communication',
+    key: 'game',
     name: '游戏专线',
+    stage: 'service',
+    priority: 70,
     icon: QURE_COLOR_Game,
     url: 'https://www.gstatic.com/generate_204',
     rules: ['GEOSITE,category-game-accelerator-cn,直连', 'GEOSITE,category-games-!cn,游戏专线'],
   },
   {
-    key: 'dmca',
-    name: 'DMCA审计',
-    icon: QURE_COLOR_Mouse,
+    key: 'japan',
+    name: '日本网站',
+    stage: 'region',
+    priority: 10,
+    icon: QURE_COLOR_JP,
     url: 'https://www.gstatic.com/generate_204',
-    rules: ['RULE-SET,dmca,DMCA审计'],
-    providers: [
-      {
-        key: 'dmca',
-        type: 'http',
-        url: 'https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/dmca.list',
-        path: './ruleset/QuixoticHeart/dmca.list',
-        format: 'text',
-        behavior: 'classical',
-      },
-    ],
-  },
-  {
-    key: 'ads',
-    name: '广告拦截',
-    icon: QURE_COLOR_Advertising,
-    url: 'https://www.gstatic.com/generate_204',
-    rules: ['GEOSITE,category-ads,广告拦截', 'RULE-SET,AWAvenue,广告拦截'],
-    providers: [
-      {
-        key: 'AWAvenue',
-        type: 'http',
-        url: 'https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Clash.mrs',
-        path: './ruleset/TG-Twilight/AWAvenue-Ads-Rule-Clash.mrs',
-        format: 'mrs',
-        behavior: 'domain',
-      },
-    ],
+    rules: ['GEOSITE,category-bank-jp,日本网站', 'DOMAIN-SUFFIX,jp,日本网站', 'GEOIP,jp,日本网站,no-resolve'],
   },
   {
     key: 'china',
     name: '国内网站',
+    stage: 'region',
+    priority: 20,
     icon: QURE_COLOR_StreamingCN,
     url: 'https://www.gstatic.com/generate_204',
     rules: [
@@ -137,20 +183,29 @@ const services: serviceConfig[] = [
     ],
   },
   {
-    key: 'japan',
-    name: '日本网站',
-    icon: QURE_COLOR_JP,
-    url: 'https://www.gstatic.com/generate_204',
-    rules: ['GEOIP,jp,日本网站,no-resolve', 'GEOSITE,category-bank-jp,日本网站', 'DOMAIN-SUFFIX,jp,日本网站'],
-  },
-  {
     key: 'fish',
     name: '漏网之鱼',
+    stage: 'post',
+    priority: 100,
     icon: QURE_COLOR_Streaming_CN,
     url: 'https://www.gstatic.com/generate_204',
     rules: ['MATCH,漏网之鱼'],
   },
 ]
+
+function sortServicesForRules(list: FlexibleServiceConfig[]): FlexibleServiceConfig[] {
+  return list
+    .filter((svc) => svc.enabled !== false)
+    .map((svc, idx) => ({ svc, idx }))
+    .sort((a, b) => {
+      const stageDiff = STAGE_ORDER[a.svc.stage ?? 'service'] - STAGE_ORDER[b.svc.stage ?? 'service']
+      if (stageDiff !== 0) return stageDiff
+      const prioDiff = (a.svc.priority ?? 100) - (b.svc.priority ?? 100)
+      if (prioDiff !== 0) return prioDiff
+      return a.idx - b.idx
+    })
+    .map((item) => item.svc)
+}
 
 /**
  * Mihomo 全局配置脚本
@@ -169,13 +224,15 @@ function main(config: MihomoConfig, profileName?: string): MihomoConfig {
   if (config.dns?.['proxy-server-nameserver-policy']) {
     dnsConfig['proxy-server-nameserver-policy'] = config.dns?.['proxy-server-nameserver-policy']
   }
+
   const proxies = config.proxies
+  const baseRules = [...(rules ?? [])]
+
   config = mihomoConfig
   config.ntp = ntpConfig
   config.dns = dnsConfig
   config.tun = tunConfig
   config.sniffer = snifferConfig
-  config.rules = rules
   config['rule-providers'] = {}
   config.proxies = [
     {
@@ -190,8 +247,15 @@ function main(config: MihomoConfig, profileName?: string): MihomoConfig {
     } as BuiltInProxyConfig,
     ...(proxies as unknown as BuiltInProxyConfig[]),
   ]
-  const regionGroups = regionGroupGenerator(proxies!, allRegionDefinitions)
-  const regionGroupNames = regionGroups.map((g) => g.name).sort()
+
+  const regionGroups = regionGroupGenerator(proxies!, allRegionDefinitions).sort((a, b) =>
+    a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+  )
+  const regionGroupNames = regionGroups.map((g) => g.name)
+
+  const sortedServices = sortServicesForRules(services)
+  const mergedRules: string[] = [...baseRules]
+
   const serviceGroups: ProxyGroupConfig[] = [
     {
       name: '默认节点',
@@ -205,8 +269,9 @@ function main(config: MihomoConfig, profileName?: string): MihomoConfig {
       hidden: false,
     },
   ]
-  services.forEach((svc) => {
-    config.rules?.push(...svc.rules)
+
+  sortedServices.forEach((svc) => {
+    mergedRules.push(...svc.rules)
 
     if (Array.isArray(svc.providers)) {
       svc.providers.forEach((provider) => {
@@ -233,10 +298,13 @@ function main(config: MihomoConfig, profileName?: string): MihomoConfig {
       hidden: false,
     })
   })
-  config['proxy-groups'] = [
-    ...serviceGroups,
-    ...regionGroups.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
-  ]
+
+  // 保证 MATCH 兜底规则始终位于 rules 末尾
+  const matchRules = mergedRules.filter((r) => /^MATCH,/i.test(r.trim()))
+  const nonMatchRules = mergedRules.filter((r) => !/^MATCH,/i.test(r.trim()))
+  config.rules = [...nonMatchRules, ...matchRules]
+
+  config['proxy-groups'] = [...serviceGroups, ...regionGroups]
 
   return config
 }
