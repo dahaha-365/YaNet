@@ -69,77 +69,77 @@ export const rules = [
 ]
 
 /**
- * 通用地区分组
+ * 通用地区分组（精简兼容版，避免沙箱不支持的复杂正则语法）
  */
 export const allRegionDefinitions: RegionGroup = [
   {
     name: 'HK香港',
-    regex: /(?:港|🇭🇰|(?:^|[^a-z])hkg?(?:[^a-z]|$)|hong\s?kong|深港|广港|莞港)/i,
+    regex: /港|🇭🇰|hk|hkg|hongkong|hong kong|深港|广港|莞港/i,
     icon: QURE_COLOR_Hong_Kong,
   },
   {
     name: 'US美国',
-    regex: /^(?!.*(?:aus|australia|澳洲))(?:.*(?:美|🇺🇸|(?:^|[^a-z])us(?:?!t)(?:a)?(?:[^a-z]|$)|american|united\s?states|lax|sjc|sea|nyc|ord|dfw|洛杉矶|圣何塞|西雅图|纽约|芝加哥|达拉斯)).*$/i,
+    regex: /美|🇺🇸|us|usa|american|united states|lax|sjc|sea|nyc|ord|dfw|洛杉矶|圣何塞|西雅图|纽约|芝加哥|达拉斯/i,
     icon: QURE_COLOR_United_States,
   },
   {
     name: 'JP日本',
-    regex: /(?:日本|🇯🇵|(?:^|[^a-z])jpn?(?:[^a-z]|$)|japan|tyo|nrt|kix|hnd|东京|大阪|名古屋|福冈)/i,
+    regex: /日本|🇯🇵|jp|jpn|japan|tyo|nrt|kix|hnd|东京|大阪|名古屋|福冈/i,
     icon: QURE_COLOR_Japan,
   },
   {
     name: 'KR韩国',
-    regex: /(?:韩|🇰🇷|(?:^|[^a-z])(?:kr|kor)(?:[^a-z]|$)|korea|icn|sel|首尔|釜山)/i,
+    regex: /韩|🇰🇷|kr|kor|korea|icn|sel|首尔|釜山/i,
     icon: QURE_COLOR_Korea,
   },
   {
     name: 'SG新加坡',
-    regex: /(?:新加坡|狮城|坡县|🇸🇬|(?:^|[^a-z])sgp?(?:[^a-z]|$)|singapore|sin)/i,
+    regex: /新加坡|狮城|坡县|🇸🇬|sg|sgp|singapore|sin/i,
     icon: QURE_COLOR_Singapore,
   },
   {
     name: 'CN中国大陆',
-    regex: /(?:中国|🇨🇳|(?:^|[^a-z])cn(?:[^a-z]|$)|china)/i,
+    regex: /中国|🇨🇳|cn|china/i,
     icon: QURE_COLOR_China_Map,
   },
   {
     name: 'TW台湾省',
-    regex: /(?:台[湾灣]|🇹🇼|(?:^|[^a-z])tw(?:[^a-z]|$)|tai\s?wan|tpe|新北|彰化|高雄)/i,
+    regex: /台湾|台灣|🇹🇼|tw|taiwan|tai wan|tpe|新北|彰化|高雄/i,
     icon: QURE_COLOR_China,
   },
   {
     name: 'GB英国',
-    regex: /(?:英|🇬🇧|(?:^|[^a-z])(?:uk|gbr?)(?:[^a-z]|$)|united\s?kingdom|great\s?britain|lhr|lon|伦敦)/i,
+    regex: /英|🇬🇧|uk|gb|gbr|united kingdom|great britain|lhr|lon|伦敦/i,
     icon: QURE_COLOR_United_Kingdom,
   },
   {
     name: 'DE德国',
-    regex: /(?:德国|🇩🇪|(?:^|[^a-z])deu?(?:[^a-z]|$)|germany|fra|法兰克福)/i,
+    regex: /德国|🇩🇪|de|deu|germany|fra|法兰克福/i,
     icon: QURE_COLOR_Germany,
   },
   {
     name: 'MY马来西亚',
-    regex: /(?:马来|大马|🇲🇾|(?:^|[^a-z])mys?(?:[^a-z]|$)|malaysia|kul|吉隆坡)/i,
+    regex: /马来|大马|🇲🇾|my|mys|malaysia|kul|吉隆坡/i,
     icon: QURE_COLOR_Malaysia,
   },
   {
     name: 'TK土耳其',
-    regex: /(?:土耳其|🇹🇷|(?:^|[^a-z])(?:tk|tr|tur)(?:[^a-z]|$)|turkey|ist)/i,
+    regex: /土耳其|🇹🇷|tk|tr|tur|turkey|ist/i,
     icon: QURE_COLOR_Turkey,
   },
   {
     name: 'CA加拿大',
-    regex: /(?:加拿大|🇨🇦|(?:^|[^a-z])can?(?:[^a-z]|$)|canada|yvr|yyz|温哥华|多伦多)/i,
+    regex: /加拿大|🇨🇦|ca|can|canada|yvr|yyz|温哥华|多伦多/i,
     icon: QURE_COLOR_Canada,
   },
   {
     name: 'AU澳大利亚',
-    regex: /(?:澳大利[亚亞]|澳洲|🇦🇺|(?:^|[^a-z])aus?(?:[^a-z]|$)|australia|sydney|melbourne|syd|mel|悉尼|墨尔本)/i,
+    regex: /澳大利亚|澳洲|🇦🇺|au|aus|australia|sydney|melbourne|syd|mel|悉尼|墨尔本/i,
     icon: QURE_COLOR_Australia,
   },
   {
     name: 'AR阿根廷',
-    regex: /(?:阿根廷|🇦🇷|(?:^|[^a-z])arg?(?:[^a-z]|$)|argentina|eze)/i,
+    regex: /阿根廷|🇦🇷|ar|arg|argentina|eze/i,
     icon: QURE_COLOR_Argentina,
   },
 ]
